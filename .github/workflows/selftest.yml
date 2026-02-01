@@ -33,8 +33,10 @@ jobs:
       # Check if the PAT exists before running the action
       - name: Check if ALR_PUBLISH_PAT exists
         shell: bash
+        env:
+          ALR_PUBLISH_PAT: ${{ secrets.ALR_PUBLISH_PAT }}
         run: |
-          if [ -z "${{ secrets.ALR_PUBLISH_PAT }}" ]; then
+          if [ -z "$ALR_PUBLISH_PAT" ]; then
             echo "::error::The ALR_PUBLISH_PAT secret is not set"
             exit 1
           else

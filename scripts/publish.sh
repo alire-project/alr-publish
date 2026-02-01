@@ -34,7 +34,7 @@ echo "PR created with number: $PR"
 waited=0
 backoff1=10
 backoff2=10
-timeout=${TIMEOUT:-600}
+timeout=${TIMEOUT:-1800}
 
 while true; do
     echo "Waiting $backoff2 seconds for checks to complete for PR $PR (waited $waited seconds)"
