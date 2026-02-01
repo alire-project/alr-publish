@@ -43,6 +43,10 @@ inputs:
     description: 'Prefix for the release title, e.g., "Release v" for "Release v1.0.0"'
     required: false
     default: 'v'
+  timeout:
+    description: 'Timeout for alire-index checks (in seconds)'
+    required: false
+    default: 1800
   force:
     description: use `alr --force`
     required: false
@@ -119,6 +123,7 @@ runs:
       shell: bash
       env:
         GH_TOKEN: ${{inputs.github_token}}
+        TIMEOUT: ${{inputs.timeout}}
       run: |
         # PUBLISHING STEP
         cd ${{inputs.directory}} && \
